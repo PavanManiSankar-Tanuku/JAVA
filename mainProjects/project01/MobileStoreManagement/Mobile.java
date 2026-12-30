@@ -9,16 +9,19 @@ public class Mobile {
     private byte ram;
     private static final String storeName;
     private static int totalMobiles;
+    private static int nextMobileId;
 
 //    I found static block and variables inside the static block won't be private.
 //    Defining the static variable's inside the static block make them local variable's.
     static {
         storeName = "Pavan Mani Sankar Store";
         totalMobiles = 0;
+        nextMobileId = 1001;
     }
 
-    public Mobile(int mobileId, String brand, String model, int price, byte ram) {
-        this.mobileId = mobileId;
+    public Mobile(String brand, String model, int price, byte ram) {
+//      For consistency, we are assigning the mobile ID using 'this'.
+        this.mobileId = nextMobileId++;
         this.brand = brand;
         this.model = model;
         this.price = price;
@@ -26,8 +29,10 @@ public class Mobile {
 
         totalMobiles++;
     }
-    public Mobile(int mobileId, String brand, String model, byte ram) {
-        this.mobileId = mobileId;
+
+    public Mobile(String brand, String model, byte ram) {
+//        For consistency, we are assigning the mobile ID using 'this'.
+        this.mobileId = nextMobileId++;
         this.brand = brand;
         this.model = model;
         this.ram = ram;
@@ -35,16 +40,15 @@ public class Mobile {
         totalMobiles++;
     }
 
+    //    you are prohibited to setting new mobile ID
     public int getMobileId() {
         return mobileId;
-    }
-    public void setMobileId(int mobileId) {
-        this.mobileId = mobileId;
     }
 
     public String getBrand() {
         return brand;
     }
+
     public void setBrand(String brand) {
         this.brand = brand;
     }
@@ -52,6 +56,7 @@ public class Mobile {
     public String getModel() {
         return model;
     }
+
     public void setModel(String model) {
         this.model = model;
     }
@@ -59,6 +64,7 @@ public class Mobile {
     public int getPrice() {
         return price;
     }
+
     public void setPrice(int price) {
         this.price = price;
     }
@@ -66,11 +72,12 @@ public class Mobile {
     public byte getRam() {
         return ram;
     }
+
     public void setRam(byte ram) {
         this.ram = ram;
     }
 
-//  setting(modifying) the 'totalMobiles' and 'storeName' is prohibited.
+    //  setting(modifying) the 'totalMobiles' and 'storeName' is prohibited.
     public static String getStoreName() {
         return storeName;
     }
@@ -79,7 +86,7 @@ public class Mobile {
         return totalMobiles;
     }
 
-//    show details method
+    //    show details method
     public void showDetails() {
         System.out.println("Mobile ID: " + mobileId);
         System.out.println("Brand: " + brand);

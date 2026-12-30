@@ -5,7 +5,7 @@ public class MobileStore {
     private final Mobile[] mobiles = new Mobile[10];
 
     //    Taking stock
-    private void takeStock(int mobileId, String brand, String model, int price, byte ram) {
+    private void takeStock(String brand, String model, int price, byte ram) {
         int mobileIndexLocation = -1;
         for (int i = 0; i < mobiles.length; i++) {
             if (mobiles[i] == null) {
@@ -17,11 +17,12 @@ public class MobileStore {
         if (mobileIndexLocation == -1) {
             throw new IllegalStateException("The store is at full capacity, Stock rejected!");
         }
-        mobiles[mobileIndexLocation] = new Mobile(mobileId, brand, model, price, ram);
+        mobiles[mobileIndexLocation] = new Mobile(brand, model, price, ram);
+
     }
 
     //    Taking stock without assigning the price details
-    private void takeStock(int mobileId, String brand, String model, byte ram) {
+    private void takeStock(String brand, String model, byte ram) {
         int mobileIndexLocation = -1;
         for (int i = 0; i < mobiles.length; i++) {
             if (mobiles[i] == null) {
@@ -33,8 +34,7 @@ public class MobileStore {
         if (mobileIndexLocation == -1) {
             throw new IllegalStateException("The store is at full capacity, Stock rejected!");
         }
-        mobiles[mobileIndexLocation] = new Mobile(mobileId, brand, model, ram);
-
+        mobiles[mobileIndexLocation] = new Mobile(brand, model, ram);
 //        allocating/setting the price for the un-set mobile.
         mobiles[mobileIndexLocation].setPrice(settingPrice(brand, model, ram));
     }
